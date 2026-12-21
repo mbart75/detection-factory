@@ -79,6 +79,15 @@ download nor a scan.
   on a single-tenant, ephemeral CI runner. Ignored by name
   (`--ignore-vuln`); any other vulnerability fails CI. Next review: January
   2027, or as soon as a fixed release exists.
+- pip-audit PYSEC-2026-4403, -4404, -4405 and -4406 (orjson 3.13.0: key
+  confusion on hash collisions and a use-after-free in `loads()`, two heap
+  overflows in `dumps()`): Zircolite imports orjson, no fixed release is
+  published, and older releases are affected too. Exploiting them needs
+  attacker-chosen data; here Zircolite only reads EVTX samples pinned by commit
+  and the rules of this repository, on an ephemeral CI runner with read-only
+  access to the repository. Ignored by name, one by one. Until a fix exists, do
+  not run this Zircolite install on logs from an untrusted source. Next review:
+  January 2027, or as soon as a fixed release exists.
 
 ## 8. v1 rule swaps forced by the samples
 Some rules from the initial inventory were replaced for lack of a reference
