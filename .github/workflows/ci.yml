@@ -48,8 +48,16 @@ jobs:
         run: bandit -q -r scripts/ tests/runner/ -c .bandit
       - name: "Stage 4b - pip-audit (dependency vulnerabilities)"
         # PYSEC-2026-2447: diskcache is a transitive dep of pySigma with no
-        # patched release; see docs/decisions.md, decision 7 (next review 2027-01).
-        run: pip-audit -r requirements.txt --require-hashes --disable-pip --ignore-vuln PYSEC-2026-2447
+        # patched release. PYSEC-2026-4403 to -4406: orjson, needed by Zircolite,
+        # no patched release either. See docs/decisions.md, decision 7 (next
+        # review 2027-01).
+        run: >-
+          pip-audit -r requirements.txt --require-hashes --disable-pip
+          --ignore-vuln PYSEC-2026-2447
+          --ignore-vuln PYSEC-2026-4403
+          --ignore-vuln PYSEC-2026-4404
+          --ignore-vuln PYSEC-2026-4405
+          --ignore-vuln PYSEC-2026-4406
 
       - name: "Stage 5 - ATT&CK tags valid and coverage layer up to date"
         run: |

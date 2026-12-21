@@ -22,7 +22,9 @@ sigma check -i -c config/sigma_validation.yml rules/   # stage 1
 python3 scripts/convert_rules.py                       # stage 2
 python3 tests/runner/run_tests.py                      # stage 3, every rule must fire
 bandit -q -r scripts/ tests/runner/ -c .bandit         # stage 4a
-pip-audit -r requirements.txt --require-hashes --disable-pip --ignore-vuln PYSEC-2026-2447  # stage 4b
+pip-audit -r requirements.txt --require-hashes --disable-pip --ignore-vuln PYSEC-2026-2447 \
+  --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4404 \
+  --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406  # stage 4b
 python3 scripts/build_layer.py && git diff --exit-code docs/coverage/layer.json            # stage 5
 ```
 
