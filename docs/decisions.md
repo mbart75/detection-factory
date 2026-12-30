@@ -79,6 +79,11 @@ download nor a scan.
   on a single-tenant, ephemeral CI runner. Ignored by name
   (`--ignore-vuln`); any other vulnerability fails CI. Next review: January
   2027, or as soon as a fixed release exists.
+  diskcache 5.6.4 (2026-12-15) is not that release: between the two source tags,
+  only the version number and the publishing workflow change, and
+  `diskcache/core.py`, which calls `pickle.load`, is identical. The advisory
+  stops at 5.6.3, so with 5.6.4 pip-audit goes silent while the flaw is still
+  there. If the lock moves to 5.6.4, this finding stays accepted, not fixed.
 - pip-audit PYSEC-2026-4403, -4404, -4405 and -4406 (orjson 3.13.0: key
   confusion on hash collisions and a use-after-free in `loads()`, two heap
   overflows in `dumps()`): Zircolite imports orjson, no fixed release is
